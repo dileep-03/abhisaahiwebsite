@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhisaahi Property Advisory — Where Land Is Done Right</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Exact colors extracted from brochure PDF */
+  --navy:       #1A2349;   /* primary dark bg */
+  --navy-mid:   #1E3A8A;   /* mid blue accent */
+  --cream:      #F7F5F0;   /* off-white bg / text on dark */
+  --gold:       #C9A84C;   /* gold accent */
+  --taupe:      #D8D4CC;   /* muted light text on dark */
+  --body-dark:  #3D3D3D;   /* body copy on light */
+  --body-mid:   #444444;   /* darker body copy */
+  --label-grey: #8A8A8A;   /* subdued labels */
+  --white:      #FFFFFF;
+  --rule:       #CBCAC7;
+  --navy-deep:  #111828;
+  --section-alt:#EDF0F7;
+
+  --hv: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rb: "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--hv); background: var(--cream); color: var(--body-dark); overflow-x: hidden; line-height: 1.6; }
+
+/* ═══ HERO ═══ */
+.hero {
+  background: var(--navy);
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(-55deg, transparent, transparent 48px, rgba(201,168,76,0.03) 48px, rgba(201,168,76,0.03) 49px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-nav {
+  position: relative; z-index: 10;
+  padding: 1.8rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(201,168,76,0.22);
+  flex-shrink: 0;
+  z-index: 11;
+}
+
+.nav-logo-wrap { display: flex; align-items: center; gap: 1rem; }
+.nav-logo-img { height: 48px; width: auto; filter: brightness(0) invert(1); }
+
+.logo-name { font-family: var(--hv); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); }
+.logo-name span { color: var(--gold); }
+.logo-sub { font-family: var(--rb); font-weight: 300; font-size: 0.58rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--label-grey); margin-top: 0.25rem; }
+.nav-trio { font-family: var(--rb); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe); display: flex; gap: 1rem; align-items: center; }
+.nav-trio .dot { color: var(--gold); font-size: 0.5rem; }
+.hero-body {
+  position: relative; z-index: 10;
+  padding: 4rem 3.5rem 4rem 4rem;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+}
+.hero-eyebrow { font-family: var(--hv); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.hero-h1 { font-family: var(--hv); font-weight: 700; font-size: clamp(3rem, 6.5vw, 5.8rem); line-height: 1.05; color: var(--cream); letter-spacing: -0.01em; margin-bottom: 1.2rem; }
+.hero-h1 .gold { color: var(--gold); }
+.hero-tagline { font-family: var(--hv); font-weight: 400; font-size: clamp(0.8rem, 1.3vw, 1rem); letter-spacing: 0.2em; color: var(--label-grey); text-transform: uppercase; margin-bottom: 2.8rem; }
+.hero-desc { font-family: var(--rb); font-weight: 300; font-size: 0.94rem; line-height: 1.9; color: var(--taupe); max-width: 480px; margin-bottom: 3.5rem; }
+.hero-values { display: flex; align-items: center; }
+.hero-val { padding: 0 2.5rem; border-right: 1px solid rgba(201,168,76,0.2); text-align: center; }
+.hero-val:first-child { padding-left: 0; }
+.hero-val:last-child { border-right: none; }
+.hvw { display: block; font-family: var(--hv); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.hvd { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--gold); margin: 0.45rem auto 0; opacity: 0.55; }
+.hero-foot { position: relative; z-index: 10; padding: 1.4rem 4rem; border-top: 1px solid rgba(201,168,76,0.13); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; z-index: 11; }
+.hft { font-family: var(--rb); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--label-grey); }
+.scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.scroll-cue span { font-family: var(--hv); font-size: 0.52rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--label-grey); }
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+/* ═══ COMMON SECTION ═══ */
+section { padding: 7rem 4rem; }
+.sl { font-family: var(--hv); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; display: flex; align-items: center; gap: 1rem; }
+.sl::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.st { font-family: var(--hv); font-weight: 700; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; }
+.st .nv { color: var(--navy); }
+.st .bl { color: var(--navy-mid); }
+.st .gd { color: var(--gold); }
+.st .cr { color: var(--cream); }
+.rule { width: 50px; height: 2px; background: var(--gold); margin: 2rem 0; }
+
+/* ═══ LANDSCAPE ═══ */
+.landscape { background: var(--cream); }
+.lg { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; margin-top: 4rem; }
+.land-lead { font-family: var(--hv); font-weight: 400; font-size: 1.1rem; line-height: 1.75; color: var(--body-dark); margin-bottom: 1.5rem; }
+.land-lead strong { font-weight: 700; color: var(--navy); }
+.land-body { font-family: var(--rb); font-weight: 300; font-size: 0.9rem; line-height: 2; color: var(--body-mid); margin-bottom: 1.5rem; }
+.pbox { background: var(--navy); padding: 2.2rem 2.5rem; border-left: 3px solid var(--gold); margin-top: 1rem; }
+.plbl { font-family: var(--hv); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.ptxt { font-family: var(--rb); font-weight: 300; font-size: 0.9rem; line-height: 1.85; color: var(--taupe); }
+.ebox { background: var(--section-alt); padding: 2.5rem; border-left: 1px solid var(--rule); }
+.etitle { font-family: var(--hv); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--label-grey); padding-bottom: 1rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.8rem; }
+.eitem { font-family: var(--rb); font-weight: 300; font-size: 0.86rem; color: var(--body-dark); line-height: 1.65; padding: 0.65rem 0 0.65rem 1.4rem; border-bottom: 1px solid var(--rule); position: relative; }
+.eitem:last-child { border-bottom: none; }
+.eitem::before { content: '◦'; position: absolute; left: 0; top: 0.55rem; color: var(--gold); font-size: 0.85rem; }
+
+/* ═══ PRACTICE ═══ */
+.practice { background: var(--navy); position: relative; overflow: hidden; }
+.practice::before { content: ''; position: absolute; bottom: -120px; right: -80px; width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.07); pointer-events: none; }
+.pinto { font-family: var(--rb); font-weight: 300; font-size: 0.9rem; color: var(--taupe); margin-bottom: 4rem; letter-spacing: 0.06em; }
+.discs { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid rgba(201,168,76,0.18); }
+.dc { padding: 3rem 2.5rem; border-right: 1px solid rgba(201,168,76,0.18); transition: background 0.35s ease; }
+.dc:last-child { border-right: none; }
+.dc:hover { background: rgba(201,168,76,0.04); }
+.dnum { font-family: var(--hv); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 1.4rem; }
+.dname { font-family: var(--hv); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.4rem; }
+.dsub { font-family: var(--hv); font-weight: 400; font-size: 0.84rem; color: var(--label-grey); margin-bottom: 2rem; }
+.dlist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.dlist li { font-family: var(--rb); font-weight: 300; font-size: 0.82rem; color: var(--taupe); padding-left: 1.2rem; position: relative; }
+.dlist li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.6rem; }
+.pstmts { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(201,168,76,0.18); border-top: none; }
+.pstmt { padding: 1.8rem 2.5rem; font-family: var(--hv); font-weight: 400; font-size: 0.88rem; letter-spacing: 0.05em; color: var(--taupe); border-right: 1px solid rgba(201,168,76,0.18); }
+.pstmt:last-child { border-right: none; }
+.pstmt strong { color: var(--cream); font-weight: 700; }
+
+/* ═══ OFFERING ═══ */
+.offering { background: var(--cream); }
+.olay { display: grid; grid-template-columns: 1fr 1.8fr; gap: 5rem; margin-top: 4rem; align-items: start; }
+.oip p { font-family: var(--rb); font-weight: 300; font-size: 0.9rem; line-height: 2; color: var(--body-mid); margin-bottom: 1.2rem; }
+.obadge { display: inline-block; border: 1px solid var(--gold); padding: 0.7rem 1.5rem; font-family: var(--hv); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-top: 0.8rem; }
+.ogrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--rule); }
+.oitem { background: var(--cream); padding: 2rem; }
+.oilbl { font-family: var(--hv); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.8rem; }
+.oitem p { font-family: var(--rb); font-weight: 300; font-size: 0.82rem; line-height: 1.8; color: var(--body-mid); }
+
+/* ═══ CLIENTS ═══ */
+.clients { background: var(--section-alt); }
+.cgrid { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--rule); margin-top: 4rem; }
+.ccard { padding: 2.8rem 2rem; border-right: 1px solid var(--rule); position: relative; overflow: hidden; transition: background 0.3s ease; }
+.ccard:last-child { border-right: none; }
+.ccard::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.38s ease; }
+.ccard:hover::after { transform: scaleX(1); }
+.ccard:hover { background: var(--cream); }
+.cnum { font-family: var(--hv); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.cname { font-family: var(--hv); font-weight: 700; font-size: 1.1rem; color: var(--navy); line-height: 1.3; margin-bottom: 1.2rem; }
+.cdesc { font-family: var(--rb); font-weight: 300; font-size: 0.82rem; line-height: 1.85; color: var(--body-mid); }
+
+/* ═══ APPROACH ═══ */
+.approach { background: var(--navy); }
+.apgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 5rem; }
+.acard { border: 1px solid rgba(201,168,76,0.2); padding: 3rem 2.2rem; text-align: center; transition: border-color 0.3s ease; }
+.acard:hover { border-color: rgba(201,168,76,0.5); }
+.anum { font-family: var(--hv); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.aword { font-family: var(--hv); font-weight: 700; font-size: 1.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); margin-bottom: 1.5rem; }
+.adesc { font-family: var(--rb); font-weight: 300; font-size: 0.86rem; line-height: 1.9; color: var(--taupe); }
+
+/* ═══ ABOUT ═══ */
+.about { background: var(--cream); }
+.ablay { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; margin-top: 4rem; align-items: start; }
+.abody p { font-family: var(--rb); font-weight: 300; font-size: 0.92rem; line-height: 2; color: var(--body-mid); margin-bottom: 1.4rem; }
+.abstmt { font-family: var(--hv); font-weight: 400; font-size: 1rem; line-height: 1.75; color: var(--navy); padding-left: 1.5rem; border-left: 2px solid var(--gold); margin-bottom: 1.8rem; }
+.abstmt strong { font-weight: 700; color: var(--gold); }
+.acard2 { background: var(--navy); padding: 2.8rem; margin-bottom: 2rem; }
+.ac2lbl { font-family: var(--hv); font-weight: 700; font-size: 0.56rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.ac2txt { font-family: var(--rb); font-weight: 300; font-size: 0.94rem; line-height: 1.85; color: var(--taupe); }
+.addrb { padding: 2rem; border: 1px solid var(--rule); }
+.addrl { font-family: var(--hv); font-weight: 700; font-size: 0.56rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.addrt { font-family: var(--rb); font-weight: 300; font-size: 0.84rem; line-height: 2; color: var(--body-mid); }
+.addrt a { color: var(--navy-mid); text-decoration: none; font-weight: 400; }
+.addrt a:hover { color: var(--gold); }
+
+/* ═══ FOOTER ═══ */
+footer { background: var(--navy-deep); padding: 2.8rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--gold); }
+.flogo { font-family: var(--hv); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); }
+.flogo span { color: var(--gold); }
+.fsub { font-family: var(--rb); font-weight: 300; font-size: 0.55rem; letter-spacing: 0.3em; color: var(--label-grey); margin-top: 0.3rem; text-transform: uppercase; }
+.fctrio { font-family: var(--hv); font-weight: 700; font-size: 0.58rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--taupe); text-align: center; }
+.fctrio .d { color: var(--gold); margin: 0 0.5rem; }
+.fcopy { font-family: var(--rb); font-weight: 300; font-size: 0.54rem; letter-spacing: 0.12em; color: var(--label-grey); margin-top: 0.5rem; text-align: center; }
+.fright a { font-family: var(--rb); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gold); text-decoration: none; }
+
+/* ═══ FADE IN ═══ */
+.fi { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fi.on { opacity: 1; transform: translateY(0); }
+.fi:nth-child(2){transition-delay:.1s} .fi:nth-child(3){transition-delay:.2s} .fi:nth-child(4){transition-delay:.3s}
+
+/* ═══ RESPONSIVE ═══ */
+
+/* ═══ HERO INNER LAYOUT ═══ */
+.hero-inner {
+  flex: 1 1 0%;
+  min-height: 0;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+/* hero-body: left column, controls its own padding/height */
+.hero-body {
+  position: relative; z-index: 10;
+  padding: 4rem 3.5rem 4rem 4rem;
+  display: flex; flex-direction: column; justify-content: flex-start;
+}
+
+
+/* ═══ RESPONSIVE — TABLET (≤1024px) ═══ */
+@media (max-width:1024px){
+  /* Hero: stack vertically on tablet */
+  .hero { height: auto; min-height: 100vh; }
+  .hero-inner { grid-template-columns: 1fr; align-items: stretch; flex: unset; }
+    .hero-body { padding: 3rem 2.5rem 2rem; }
+  .hero-nav { padding-left: 2rem; padding-right: 2rem; }
+  .hero-foot { padding-left: 2rem; padding-right: 2rem; }
+  section { padding: 4rem 2rem; }
+  .lg,.olay,.ablay { grid-template-columns: 1fr; gap: 2.5rem; }
+  .discs { grid-template-columns: 1fr; }
+  .dc { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.18); }
+  .dc:last-child { border-bottom: none; }
+  .cgrid { grid-template-columns: 1fr 1fr; }
+  .ccard:nth-child(2) { border-right: none; }
+  .ccard:nth-child(3) { border-top: 1px solid var(--rule); }
+  .apgrid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .pstmts { grid-template-columns: 1fr; }
+  .pstmt { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.18); }
+  .pstmt:last-child { border-bottom: none; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .nav-trio { display: none; }
+  .ogrid { grid-template-columns: 1fr; }
+}
+
+/* ═══ RESPONSIVE — MOBILE (≤640px) ═══ */
+@media (max-width:640px){
+  .hero-h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
+    .hero-body { padding: 2.5rem 1.5rem; }
+  .hero-nav { padding: 1.4rem 1.5rem; }
+  .hero-foot { padding: 1.2rem 1.5rem; }
+  .hero-eyebrow { font-size: 0.62rem; }
+  .hero-values { flex-wrap: wrap; gap: 1rem; }
+  .hero-val { padding: 0 1.2rem; border-right: 1px solid rgba(201,168,76,0.2); }
+  .hero-val:last-child { border-right: none; }
+  section { padding: 3rem 1.5rem; }
+  .cgrid { grid-template-columns: 1fr; }
+  .ccard { border-right: none; border-bottom: 1px solid var(--rule); }
+  .lg { grid-template-columns: 1fr; gap: 2rem; }
+  .olay { grid-template-columns: 1fr; gap: 2rem; }
+  .ablay { grid-template-columns: 1fr; gap: 2rem; }
+  .discs { grid-template-columns: 1fr; }
+  .apgrid { grid-template-columns: 1fr; gap: 1rem; }
+  footer { flex-direction: column; gap: 1.2rem; text-align: center; padding: 2rem 1.5rem; }
+  .nav-logo-img { height: 36px; }
+  .logo-name { font-size: 1.1rem; }
+}
+
+/* ═══ RESPONSIVE — SMALL MOBILE (≤400px) ═══ */
+@media (max-width:400px){
+  .hero-h1 { font-size: 2rem; }
+  .hero-desc { font-size: 0.82rem; }
+  }
+
+/* ═══ CONTACT FORM ═══ */
+.contact { background: var(--navy); }
+.contact .sl { color: var(--gold); }
+.contact .rule { background: var(--gold); }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+.contact-info {}
+.contact-info p {
+  font-family: var(--rb);
+  font-weight: 300;
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--taupe);
+  margin-bottom: 2rem;
+}
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.contact-detail-label {
+  font-family: var(--hv);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  min-width: 80px;
+  padding-top: 0.1rem;
+}
+.contact-detail-val {
+  font-family: var(--rb);
+  font-weight: 300;
+  font-size: 0.82rem;
+  color: var(--taupe);
+  line-height: 1.7;
+}
+.contact-detail-val a {
+  color: var(--gold-light, #D4B96A);
+  text-decoration: none;
+}
+
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-group label {
+  font-family: var(--hv);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(247,245,240,0.05);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 0;
+  padding: 0.9rem 1.1rem;
+  font-family: var(--rb);
+  font-weight: 300;
+  font-size: 0.82rem;
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+}
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+.form-group select option {
+  background: var(--navy);
+  color: var(--cream);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(216,212,204,0.35);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+.form-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.form-note {
+  font-family: var(--rb);
+  font-weight: 300;
+  font-size: 0.68rem;
+  color: var(--label-grey);
+  letter-spacing: 0.04em;
+}
+.btn-submit {
+  background: var(--gold);
+  color: var(--navy-deep, #111828);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-family: var(--hv);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+  outline: none;
+}
+.btn-submit:hover { background: #d4b96a; transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+
+.form-success {
+  display: none;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 1.5rem 2rem;
+  font-family: var(--rb);
+  font-weight: 300;
+  font-size: 0.82rem;
+  color: var(--taupe);
+  line-height: 1.8;
+}
+.form-success strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width:1024px){
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width:640px){
+  .form-row { grid-template-columns: 1fr; }
+  .form-submit { flex-direction: column; align-items: flex-start; }
+  .btn-submit { width: 100%; text-align: center; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <nav class="hero-nav">
+    <div>
+      <div class="nav-logo-wrap"><img src="data:image/png;base64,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" class="nav-logo-img" alt="Abhisaahi Logo"><div><div class="logo-name">Abhi<span>saahi</span></div><div class="logo-sub">Property Advisory</div></div></div>
+    </div>
+    <div class="nav-trio">
+      <span>Land</span><span class="dot">·</span>
+      <span>Legal</span><span class="dot">·</span>
+      <span>Liaison</span>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-body">
+    <div class="hero-eyebrow">Structured Advisory for Discerning Land Decisions</div>
+    <h1 class="hero-h1">Where Land<br>Is Done <span class="gold">Right.</span></h1>
+    <div class="hero-tagline">Clarity · Discipline · Enduring Value</div>
+    <p class="hero-desc">Every parcel in Bangalore carries genuine potential — and layers of complexity rarely visible on the surface. We bring structure before ownership, so capital is committed with confidence, not assumption.</p>
+    <div class="hero-values">
+      <div class="hero-val"><span class="hvw">Clarity</span><span class="hvd"></span></div>
+      <div class="hero-val"><span class="hvw">Discipline</span><span class="hvd"></span></div>
+      <div class="hero-val"><span class="hvw">Enduring Value</span><span class="hvd"></span></div>
+    </div>
+  </div>
+
+    </div><!-- /hero-body -->
+    </div><!-- /hero-body -->
+  </div><!-- /hero-inner -->
+  <div class="hero-foot">
+    <span class="hft">Bangalore · Karnataka · India</span>
+    <div class="scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
+  </div>
+</header>
+
+<!-- THE LANDSCAPE -->
+<section class="landscape">
+  <div class="sl">The Landscape</div>
+  <h2 class="st"><span class="nv">Land Creates Wealth.</span><br><span class="bl">Land Also Creates Risk.</span></h2>
+  <div class="rule"></div>
+  <div class="lg">
+    <div class="fi">
+      <p class="land-lead">Every parcel in Bangalore carries genuine potential — and layers of complexity <strong>rarely visible on the surface.</strong></p>
+      <p class="land-body">A single undisclosed liability, an unapproved conversion, or a misaligned JV can cost investors years of locked capital. One wrong decision in land can take a decade to unwind.</p>
+      <p class="land-body">On paper, everything looks clear. In reality, details decide outcomes.</p>
+      <div class="pbox">
+        <div class="plbl">Our Principle</div>
+        <p class="ptxt">Clarity is not optional in land. It is foundational. Abhisaahi brings structure before ownership — so that capital is committed with confidence, not assumption.</p>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="ebox">
+        <div class="etitle">Common Exposures</div>
+        <div class="eitem">Multiple ownership layers, undocumented history</div>
+        <div class="eitem">Legacy title gaps and succession disputes</div>
+        <div class="eitem">Zoning and conversion ambiguity</div>
+        <div class="eitem">JV structures without alignment safeguards</div>
+        <div class="eitem">Regulatory sequencing delays</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE DISCIPLINES -->
+<section class="practice">
+  <div class="sl">Our Practice</div>
+  <h2 class="st"><span class="cr">Structure Before</span> <span class="gd">Ownership.</span></h2>
+  <div class="rule"></div>
+  <p class="pinto">Three disciplines. One integrated mandate.</p>
+  <div class="discs">
+    <div class="dc fi">
+      <div class="dnum">01</div>
+      <div class="dname">Land</div>
+      <div class="dsub">Viability Before Emotion</div>
+      <ul class="dlist"><li>Ownership integrity</li><li>Use feasibility</li><li>Development readiness</li><li>JV alignment potential</li><li>Risk mapping</li></ul>
+    </div>
+    <div class="dc fi">
+      <div class="dnum">02</div>
+      <div class="dname">Legal</div>
+      <div class="dsub">Exposure Before Commitment</div>
+      <ul class="dlist"><li>Title chain analysis</li><li>Encumbrance assessment</li><li>Documentation scrutiny</li><li>Agreement structuring</li><li>Litigation flagging</li></ul>
+    </div>
+    <div class="dc fi">
+      <div class="dnum">03</div>
+      <div class="dname">Liaison</div>
+      <div class="dsub">Process Before Movement</div>
+      <ul class="dlist"><li>Conversion pathways</li><li>Approval sequencing</li><li>Zoning validation</li><li>Dept. coordination</li><li>Compliance planning</li></ul>
+    </div>
+  </div>
+  <div class="pstmts">
+    <div class="pstmt">We do not push property. <strong>We structure land.</strong></div>
+    <div class="pstmt">We do not speculate. <strong>We verify.</strong></div>
+  </div>
+</section>
+
+<!-- LAND HEALTH REPORT -->
+<section class="offering">
+  <div class="sl">Signature Offering</div>
+  <h2 class="st"><span class="nv">The Land Health</span> <span class="gd">Report</span></h2>
+  <div class="rule"></div>
+  <div class="olay">
+    <div class="oip fi">
+      <p>Insight before capital commitment.</p>
+      <p>A structured, independent assessment of a land parcel before any decision is made. Delivered as a written advisory document.</p>
+      <p>Not an opinion. A structured finding. Every serious land decision deserves a Land Health Report first.</p>
+      <div class="obadge">Commissioned Independently</div>
+    </div>
+    <div class="ogrid fi">
+      <div class="oitem"><div class="oilbl">Ownership Integrity</div><p>Title chain reviewed across generations. Succession gaps, disputed ownership, and undisclosed encumbrances identified.</p></div>
+      <div class="oitem"><div class="oilbl">Development Readiness</div><p>Zoning, permissible land use, and conversion status validated against current Bangalore regulatory framework.</p></div>
+      <div class="oitem"><div class="oilbl">Legal Exposure</div><p>Active litigation, lien history, and documentation gaps assessed. Agreements reviewed for client exposure.</p></div>
+      <div class="oitem"><div class="oilbl">JV Compatibility</div><p>Structural alignment and risk-sharing frameworks assessed before joint venture negotiations begin.</p></div>
+      <div class="oitem"><div class="oilbl">Financial Assistance</div><p>We identify the right lender — bank or NBFC — based on your land profile and facilitate the introduction directly.</p></div>
+      <div class="oitem"><div class="oilbl">Regulatory Pathway</div><p>Approval sequencing and departmental coordination mapped. Timeline risk and compliance checkpoints identified.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="clients">
+  <div class="sl">Our Clients</div>
+  <h2 class="st"><span class="nv">Who We</span> <span class="gd">Serve.</span></h2>
+  <div class="rule"></div>
+  <div class="cgrid">
+    <div class="ccard fi"><div class="cnum">01 — NRI</div><div class="cname">Land Back Home,<br>Done Right</div><p class="cdesc">Abhisaahi acts as your structured on-ground advisory partner — oversight, documentation discipline, and regulatory clarity across distance.</p></div>
+    <div class="ccard fi"><div class="cnum">02 — Family</div><div class="cname">Family Asset<br>Consolidators</div><p class="cdesc">Cleaning and restructuring inherited or fragmented land holdings. Turning dormant family assets into aligned, deployable value.</p></div>
+    <div class="ccard fi"><div class="cnum">03 — Investor</div><div class="cname">Portfolio<br>Investors</div><p class="cdesc">Structured entry criteria, controlled downside risk, and defined exit pathways. Advisory aligned with investment discipline, not broker incentive.</p></div>
+    <div class="ccard fi"><div class="cnum">04 — Institutional</div><div class="cname">Institutional<br>Acquirers</div><p class="cdesc">Zoning validation, regulatory sequencing, and long-term feasibility for educational institutions, healthcare groups, and industrial operators.</p></div>
+  </div>
+</section>
+
+<!-- OUR APPROACH -->
+<section class="approach">
+  <div class="sl">Our Approach</div>
+  <h2 class="st"><span class="cr">Land Demands</span> <span class="gd">Discipline.</span></h2>
+  <div class="rule"></div>
+  <div class="apgrid">
+    <div class="acard fi"><div class="anum">01</div><div class="aword">Measured</div><p class="adesc">We assess before we advise. No recommendation is made without structured review of ownership, legal standing, and regulatory position.</p></div>
+    <div class="acard fi"><div class="anum">02</div><div class="aword">Verified</div><p class="adesc">We work from documents and regulatory records, not assumptions. What cannot be verified is flagged — not glossed over.</p></div>
+    <div class="acard fi"><div class="anum">03</div><div class="aword">Aligned</div><p class="adesc">Our advisory is structured around client outcomes, not transaction volume. We have no interest in a deal closing. We have an interest in the right decision.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="sl">About</div>
+  <h2 class="st"><span class="nv">Abhisaahi Property</span> <span class="gd">Advisory</span></h2>
+  <div class="rule"></div>
+  <div class="ablay">
+    <div class="abody fi">
+      <p>Abhisaahi Property Advisory is a specialist land advisory practice focused on clarity, risk discipline, and long-term value creation. Operating from Bangalore, we guide individuals, NRIs, institutions, and investors through the complexities of land ownership, acquisition, and structured development in Karnataka and beyond.</p>
+      <blockquote class="abstmt">Our mandate is singular: bring structure to land decisions before capital is committed. By aligning land potential, legal integrity, and regulatory process, we enable clients to make confident, well-informed decisions — <strong>free from the ambiguity that typically surrounds land in India.</strong></blockquote>
+      <p>Because in land, structure is what protects value.</p>
+    </div>
+    <div class="fi">
+      <div class="acard2">
+        <div class="ac2lbl">Our Practice</div>
+        <p class="ac2txt">Three commitments define every engagement: measured assessment before advice, verified facts over assumptions, and complete alignment with client outcomes — not transaction volume.</p>
+      </div>
+      <div class="addrb">
+        <div class="addrl">Our Location</div>
+        <p class="addrt">No 267, 2nd floor, 4th main, 9th cross,<br><br>NGRF Layout, nrupatunga nagar,</br>Nagarabhavi 2nd Stage<br>Bengaluru 560072<br><br><a href="https://www.abhisaahi.com">www.abhisaahi.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT FORM -->
+<section class="contact">
+  <div class="sl">Get In Touch</div>
+  <h2 class="st"><span class="cr">Start a</span> <span class="gd">Conversation.</span></h2>
+  <div class="rule"></div>
+
+  <div class="contact-layout">
+    <!-- Left: info -->
+    <div class="contact-info fi">
+      <p>Every serious land decision begins with a conversation. Tell us about your situation and we will respond with clarity — not a sales pitch.</p>
+
+      <div class="contact-detail">
+        <span class="contact-detail-label">Address</span>
+        <span class="contact-detail-val">No. 621, 2nd F Main<br>Nagarabhavi 2nd Stage<br>Bengaluru 560072</span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Website</span>
+        <span class="contact-detail-val"><a href="https://www.abhisaahi.com">www.abhisaahi.com</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Email</span>
+        <span class="contact-detail-val"><a href="mailto:pradeep.abhisaahi@gmail.com">pradeep.abhisaahi@gmail.com</a></span>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="fi">
+      <div id="formError" style="display:none;background:rgba(201,80,80,0.1);border:1px solid rgba(201,80,80,0.3);padding:1rem 1.5rem;font-family:var(--rb);font-weight:300;font-size:0.82rem;color:#e09090;margin-bottom:1rem;">Something went wrong. Please try again or email us directly at <a href="mailto:pradeep.abhisaahi@gmail.com" style="color:var(--gold)">pradeep.abhisaahi@gmail.com</a></div>
+      <div class="form-success" id="formSuccess">
+        <strong>Thank you for reaching out.</strong><br>
+        We have received your enquiry and will respond within one business day.
+      </div>
+
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" name="_subject" value="New Land Enquiry — Abhisaahi Property Advisory">
+        <input type="text" name="_gotcha" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" name="phone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" name="email" placeholder="you@email.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fclient">I Am A</label>
+            <select id="fclient" name="client_type">
+              <option value="" disabled selected>Select type</option>
+              <option>NRI</option>
+              <option>Family Asset Consolidator</option>
+              <option>Portfolio Investor</option>
+              <option>Institutional Acquirer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fservice">Service Needed</label>
+            <select id="fservice" name="service">
+              <option value="" disabled selected>Select service</option>
+              <option>Land Health Report</option>
+              <option>Title &amp; Legal Review</option>
+              <option>JV Structuring</option>
+              <option>Regulatory Advisory</option>
+              <option>Financial Assistance</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fmessage">Your Message</label>
+          <textarea id="fmessage" name="message" placeholder="Briefly describe the land parcel, your goals, or any concerns you have..." required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <span class="form-note">We respond within one business day. All enquiries are treated with complete confidentiality.</span>
+          <button type="submit" class="btn-submit">Send Enquiry &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="flogo">Abhi<span>saahi</span></div>
+    <div class="fsub">Property Advisory</div>
+  </div>
+  <div>
+    <div class="fctrio">Land<span class="d">·</span>Legal<span class="d">·</span>Liaison</div>
+    <div class="fcopy">Structured Advisory · Bengaluru · Karnataka · India</div>
+  </div>
+  <div class="fright">
+    <a href="https://www.abhisaahi.com">www.abhisaahi.com</a>
+  </div>
+</footer>
+
+<script>
+  
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const btn = form.querySelector('.btn-submit');
+  const success = document.getElementById('formSuccess');
+  const errBox = document.getElementById('formError');
+
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  if (errBox) errBox.style.display = 'none';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xyzgpqjn', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      throw new Error();
+    }
+  } catch {
+    btn.textContent = 'Send Enquiry →';
+    btn.disabled = false;
+    if (errBox) errBox.style.display = 'block';
+  }
+}
+
+  const els = document.querySelectorAll('.fi');
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}}),{threshold:0.1});
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
